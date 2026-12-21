@@ -31,11 +31,11 @@ permalink: reference/data-preparation
             <a class="selected" href="{{site.baseurl}}{{ section.url }}"> &emsp;{{ section.title }} </a>
             <a href="#heading01"> &emsp;&emsp;&emsp;Template Raster</a>
             <a href="#heading02"> &emsp;&emsp;&emsp;Covariate Data</a>
+            <a href="#heading03"> &emsp;&emsp;&emsp;Restriction Raster</a>
             <a href="#heading03"> &emsp;&emsp;&emsp;Field Data</a>
             <a href="#heading04"> &emsp;&emsp;&emsp;Field Data Options</a>
             <a href="#heading05"> &emsp;&emsp;&emsp;Background Data Options</a>
             <a href="#heading06"> &emsp;&emsp;&emsp;Validation Options</a>
-            <a href="#heading07"> &emsp;&emsp;&emsp;Spatial Multiprocessing</a>
         {% endif %}
     {% endfor %}
 </div>
@@ -48,20 +48,21 @@ The **Data Preparation** tab groups the following *Scenario Datasheets*:
     * Covariate Data
     * Restriction Raster
 * Field Data
+    * Field Data
     * Field Data Options
+    * Background Data Options
 * Validation Options
-* Spatial Multiprocessing
 
-In the SyncroSim UI, the **Data Preparation** tab can be accessed by right-clicking on a **WISDM** *Scenario* and selecting *Properties* from the context menu.
+In the SyncroSim UI, the **Data Preparation** node can be accessed by double clicking on a **WISDM** *Scenario* or right-clicking on a **WISDM** *Scenario* and selecting **Open** from the context menu. Then select the **WISDM** tab.
 
 <br>
 
 <p id="heading01"> <h2><b>Template Raster</b></h2> </p>
 
-The **Template Raster** *Datasheet* can be found under the **Spatial Data** tab and contains information about the dimensions of the study area.
+The **Template Raster** *Datasheet* can be found under the **Spatial Data** node and contains information about the dimensions of the study area.
 
 ### **Raster File**
-Defines the template raster (e.g., GEOTiff) file containing the target dimensions of the study area. The *Covariate Raster Files* will be clipped to the extent of this raster and will have the same spatial reference and resolution (cell size) as this raster. In the SyncroSim UI, the Raster File can be selected by clicking on the yellow folder icon, removed by clicking on the X icon, and exported by clicking on upwards arrow icon. 
+Defines the template raster (e.g., GEOTiff) file containing the target dimensions of the study area. The *Covariate Raster Files* will be clipped to the extent of this raster and will have the same spatial reference and resolution (cell size) as this raster. In the SyncroSim UI, the Raster File can be selected by clicking on the yellow folder icon, removed by clicking on the trash can icon, and exported by clicking on upwards arrow icon. 
 
 ### **Number of Multiprocessing Tiles**
 *Optional*. Sets the number of multiprocessing tiles to divide up a model's processing across multiple cores. This option allows to model to run faster and more efficiently. For more information about multiprocessing, see [SyncroSim Reference - Multiprocessing](https://docs.syncrosim.com/how_to_guides/modelrun_multiproc.html).
@@ -70,15 +71,17 @@ Defines the template raster (e.g., GEOTiff) file containing the target dimension
 
 <p id="heading02"> <h2><b>Covariate Data</b></h2> </p>
 
-The **Covariate Data** *Datasheet* can be found under the **Spatial Data** tab and contains the spatial information about each covariate. Covariates, also known as predictors, represent spatial and environmental data (*e.g.*, precipitation and slope) that models rely on to infer spatial patterns to predict habitat suitability for a species. 
+The **Covariate Data** *Datasheet* can be found under the **Spatial Data** node and contains the spatial information about each covariate. Covariates, also known as predictors, represent spatial and environmental data (*e.g.*, precipitation and slope) that models rely on to infer spatial patterns to predict habitat suitability for a species. 
 
-In the SyncroSim UI, this information can be input directly or imported from a CSV file (right-click the **Covariate Data** page and select Import) that contains the four columns described below. If importing the data into SyncroSim, it must contain the following headers and corresponding information: "CovariatesID" (see *Covariate*), "RasterFilePath" (see *Raster File*), "ResampleMethod" (see *Resample Method*), and "AggregationMethod" (see *Aggregation Method*). 
+In the SyncroSim UI, this information can be input directly or imported from a CSV, Excel, or JSON file (right-click anywhere on the **Covariate Data** *Datasheet* and select Import). If importing the data into SyncroSim, it must contain the column headers shown in the *Datasheet* and the corresponding information. To edit the table in Excel with pre-populated column names, right-click anywhere on the *Datasheet* and select Export All. Save the file, and SyncroSim will automatically open it for you to edit.
+
+Optional columns are initially hidden. To enable/disable any of the optional columns, right-click anywhere in the *Datasheet* and click the column name. A check mark in a blue box appears next the column name when it is enabled, and that column will appear/disappear in the *Datasheet*.
 
 ### **Covariate**
 Defines the names of the covariates that will be used in the *Scenario*. 
 
 ### **Raster File**
-Defines the path to the covariate's raster (.tif) file. In the SyncroSim UI, the Raster File can be selected by clicking on the yellow folder icon, removed by clicking on the X icon, and exported by clicking on upwards arrow icon. 
+Defines the path to the covariate's raster (.tif) file. In the SyncroSim UI, the Raster File can be selected by clicking on the yellow folder icon, removed by clicking on the trash can icon, and exported by clicking on upwards arrow icon. 
 
 ### **Resample Method**
 *Optional*. Defines which resampling method each raster will use. Resampling interpolates cell values when transforming the covariate raster to the coordinate reference system (CRS) or resolution of the template raster. Resampling options include: Nearest Neighbor, Bilinear, Cubic, Cubic Spline, and Lanczos. To learn more about resampling rasters, see [Resampling Methods](https://www.microimages.com/documentation/TechGuides/77resampling.pdf). In the SyncroSim UI, this column is initially hidden, and can be made visible by right-clicking anywhere inside the **Covariate Data** *Datasheet* and selecting "Resample Method" from the context menu. 
@@ -98,7 +101,7 @@ Defines the path to the covariate's raster (.tif) file. In the SyncroSim UI, the
 
 <p id="heading03"> <h2><b>Restriction Raster</b></h2> </p>
 
-The **Restriction Raster** *Datasheet* can be found under the **Spatial Data** tab and contains information pertaining to the optional restriction layer.
+The **Restriction Raster** *Datasheet* can be found under the **Spatial Data** node and contains information pertaining to the optional restriction layer.
 
 ### **Raster File**
 This is an optional input that accepts a raster (.tif) file that gets multiplied across the probability raster during the apply model stage. It is recommended that this is a binary raster, where 0 indicates restricted areas where prediction is not necessary. The *Raster File* could otherwise be a probability raster (i.e., values ranging from 0.0 to 1.0), which would act as a weighted restriction layer, adjusting the values of all pixels based on the pixel restriction values.
@@ -110,19 +113,23 @@ This is also an optional input that can be used to detail the corresponding **Ra
 
 <p id="heading04"> <h2><b>Field Data</b></h2> </p>
 
-The **Field Data** *Datasheet* can be found under the **Field Data** tab and contains information about species presence and absence locations.
+The **Field Data** *Datasheet* can be found under the **Field Data** nade and contains information about species presence and absence locations.
+
+In the SyncroSim UI, this information can be input directly or imported from a CSV, Excel, or JSON file (right-click the **Field Data** *Datasheet* and select Import). If importing the data into SyncroSim, it must contain the column headers shown in the *Datasheet* and the corresponding information. To edit the table in Excel with pre-populated column names, right-click anywhere in the table and select Export All. Save the file, and SyncroSim will automatically open it for you to edit.
+
+Optional columns are initially hidden. To enable/disable any of the optional columns, right-click anywhere in the *Datasheet* and click the column name. A check mark in a blue box appears next the column name when it is enabled, and that column will appear/disappear in the *Datasheet*.
 
 ### **X**
-Defines the X coordinates (longitude) in the coordinate system defined in the <a href="#heading05">Options</a> tab. 
+Defines the X coordinates (longitude) in the coordinate system defined in the <a href="#heading05">Field Data Options</a> *Datasheet*. 
 
 ### **Y**
-Defines the Y coordinates (latitude) in the coordinate system defined in the <a href="#heading05">Options</a> tab. 
+Defines the Y coordinates (latitude) in the coordinate system defined in the <a href="#heading05">Field Data Options</a> *Datasheet*. 
 
 ### **Response**
 Defines whether there was an absence or presence detected at a given site, where 1 represents a location where the species was present and 0 represents a location where the species was absent. 
 
 ### **Site**
-*Optional*. Sets the site ID number. In the SyncroSim UI, this column is initially hidden, and can be made visible by right-clicking anywhere inside the **Field Data** *Datasheet* and selecting "Site" from the context menu. 
+*Optional*. Sets the site ID number.
 
 ### **Use In Model Evaluation**
 *Optional*. Determines whether a given row of data was saved for testing the Scenario's models (Yes) or used in the model training process (No). This column is auto-filled based on the parameters defined under <a href="#heading07">Validation Options</a>.
@@ -131,13 +138,13 @@ Defines whether there was an absence or presence detected at a given site, where
 *Optional*. Sets in which cross-validation fold a given row of data will be included. This column is auto-filled based on the parameters defined under <a href="#heading07">Validation Options</a>. Its values will range from 1 to the defined *Number of cross-validation folds*. Rows of data marked for *Model Selection Split* will be reserved from the model training process but will still be included in model evaluation. Additionally, the split data can be stratified by the response variable to ensure the proportion of presence and absence points is balanced between the testing and training split provided *Stratify cross-validation folds by the response* is set to "Yes".
 
 ### **Weight**
-*Optional*. Sets the weight of a given data point. This column is only used by the model if *Aggregate or Weight Data* in the <a href="#heading05">Options</a> *Datasheet* is set to "Weights". If multiple species presence/absence points are included in a single pixel, these points can be down-weighted so that pixels with multiple points can have an equal weight to pixels with a single point. In the SyncroSim UI, this column is initially hidden, and can be made visible by right-clicking anywhere inside the **Field Data** *Datasheet* and selecting "Weight" from the context menu. 
+*Optional*. Sets the weight of a given data point. This column is only used by the model if *Aggregate or Weight Data* in the <a href="#heading05">Field Data Options</a> *Datasheet* is set to "Weights". If multiple species presence/absence points are included in a single pixel, these points can be down-weighted so that pixels with multiple points can have an equal weight to pixels with a single point. In the SyncroSim UI, this column is initially hidden, and can be made visible by right-clicking anywhere inside the **Field Data** *Datasheet* and selecting "Weight" from the context menu. 
 
 <br>
 
 <p id="heading05"> <h2><b>Field Data Options</b></h2> </p>
 
-The **Field Data Options** *Datasheet* can be found under the **Field Data** tab and controls some of the *Scenario's* settings relating to the **Field Data**.
+The **Field Data Options** *Datasheet* can be found under the **Field Data** node and controls some of the *Scenario's* settings relating to the **Field Data**.
 
 ### **Authority Code (e.g., EPSG:4326)**
 *Optional*. Sets the coordinate reference system (CRS) information for the **Field Data** points. This entry represents the CRS that the field data are in. If left blank, **WISDM** assumes that the field data are in the same CRS as that of the template raster. 
@@ -154,7 +161,7 @@ The **Background Data Options** *Datasheet* controls some of the *Scenario's* se
 > If the *Background Data Generation* stage is re-run (e.g., when running a dependent scenario or re-running an existing scenario), any existing background sites already present in the **Field Data** will be removed and regenerated based on the current **Background Data Options**. To preserve existing background data instead of regenerating it, set *Generate background sites* to "No".
 
 ### **Generate background sites**
-Defines whether background sites should be generated for the *Scenario*. Background sites are also referred to as pseudo-absences and represent absences of a species. This information allows the models to compare environmental spaces where a species can and cannot be found. Background sites are often used when true absence data are not available for a species.
+Defines whether background sites should be generated for the *Scenario*. Background sites are also referred to as pseudoabsences and represent absences of a species. This information allows the models to compare environmental spaces where a species can and cannot be found. Background sites are often used when true absence data are not available for a species.
 
 <div class=indentation> 
     <i>Default:</i> No.
@@ -229,13 +236,7 @@ Sets the number of cross-validation folds to include in the *Scenario*.
     <i>Default:</i> 10.
 </div>
 
-<br>
-
-<p id="heading08"> <h2><b>Spatial Multiprocessing</b></h2> </p>
-
-The **Spatial Multiprocessing** *Datasheet* contains a tiling raster used for spatial multiprocessing.
-
-### **Tiling raster**
-Defines the raster (e.g., GEOTiff) file representing the tiles the data can be split into for parallel processing. 
+### **Random seed (leave blank for non-reproducible runs)**
+Used to initialize the pseudorandom number generator. Using the same seed ensures reproducible results across runs.
 
 <br>

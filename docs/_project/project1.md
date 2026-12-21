@@ -35,9 +35,11 @@ permalink: reference/covariates
 
 # **Covariates**
 
-The **Covariates** tab is a *Project Datasheet*.
+The **Covariates** node is a *Project Datasheet*.
 
-In the SyncroSim UI, it can be accessed by right-clicking on a **WISDM** *Project*, selecting *Open* from the context menu, and navigating to the *WISDM* tab.
+In the SyncroSim UI, it can be accessed by double clicking on a **WISDM** *Project* or by right-clicking on a **WISDM** *Project* and selecting **Open** from the context menu, and navigating to the *WISDM* tab. This information can be input directly or imported from a CSV, Excel, or JSON file (right-click anywhere in the **Covariates** *Datasheet* and select Import). If importing the data into SyncroSim, it must contain the column headers shown in the *Datasheet* and the corresponding information. To edit the table in Excel with pre-populated column names, right-click anywhere in the *Datasheet* and select Export All. Save the file, and SyncroSim will automatically open it for you to edit.
+
+Optional columns are initially hidden. To enable/disable any of the optional columns, right-click anywhere in the *Datasheet* and click the column name. A check mark in a blue box appears next the column name when it is enabled, and that column will appear/disappear in the *Datasheet*.
 
 <br>
 
@@ -60,8 +62,6 @@ Provides a name for the covariate. The *Covariate Name* is used by the **Site Da
 ### **Color**
 *Optional*. Defines a color for each covariate.
 
-To enable/disable any of these options, right-click in the top-left corner of the table and select the option. A check mark in a blue box appears next the option when it is enabled, and a column for that option will appear in the table.
-
-<img align="middle" style="padding: 3px" width="470" src="{{ site.baseurl }}/assets/images/walkthrough/3i-project-covariates-menu.png">
+<img align="middle" style="padding: 3px" width="570" src="{{ site.baseurl }}/assets/images/walkthrough/3i-project-covariates-menu.png">
 
 <br>
