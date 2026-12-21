@@ -37,7 +37,7 @@ permalink: reference/covariates
 
 The **Covariates** tab is a *Project Datasheet*.
 
-In the SyncroSim UI, it can be accessed by right-clicking on a **WISDM** *Project*, selecting *Properties* from the context menu, and navigating to the *Covariates* tab.
+In the SyncroSim UI, it can be accessed by right-clicking on a **WISDM** *Project*, selecting *Open* from the context menu, and navigating to the *WISDM* tab.
 
 <br>
 
@@ -59,5 +59,9 @@ Provides a name for the covariate. The *Covariate Name* is used by the **Site Da
 
 ### **Color**
 *Optional*. Defines a color for each covariate.
+
+To enable/disable any of these options, right-click in the top-left corner of the table and select the option. A check mark in a blue box appears next the option when it is enabled, and a column for that option will appear in the table.
+
+<img align="middle" style="padding: 3px" width="470" src="assets/images/walkthrough/3i-project-covariates-menu.png">
 
 <br>
