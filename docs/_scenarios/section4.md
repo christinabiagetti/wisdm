@@ -50,7 +50,10 @@ In the SyncroSim UI, the **Variable Reduction** node can be accessed by double c
 <p id="heading01"> <h2><b>Site Data</b></h2> </p>
 
 The **Site Data** *Datasheet* contains information about covariate values at each **Field Data** site (*i.e.*, presence location or absence location provided in *Field Data*). 
+
 > The **Site Data** *Datasheet* will be automatically populated after a *Scenario* has finished running. 
+
+> **Applicable Pipeline Stages:** Prepare Training/Testing Data, Variable Reduction, Hyperparameter Tuning, all model stages
 
 ### **Site**
 Sets the site IDs for each site containing data for a given covariate. The ID is based on the **Field Data** *Datasheet*.
@@ -66,6 +69,8 @@ Sets the covariates values at each site.
 <p id="heading02"> <h2><b>Covariate Selection Options</b></h2> </p>
 
 The **Covariate Selection Options** *Datasheet* contains options for how correlations among covariates should be treated during the modeling process for *Stage 4 - Variable Reduction*.
+
+> **Applicable Pipeline Stage:** Variable Reduction
 
 ### **Covariate selection method**
 Defines which method to use for variable reduction, and can either be Interactive (Correlation Viewer) or Automatic (Variance Inflation Factor). The Interactive method allows users to interact with the pop-up correlation viewer and select which variables to include in model development. The Automatic method automatically drops correlated variables using the "vifstep" function in the [usdm R package](https://cran.r-project.org/web/packages/usdm/usdm.pdf). 
@@ -107,6 +112,8 @@ This is an optional argument that defines the variance inflation factor threshol
 <p id="heading03"> <h2><b>Retained Covariate List</b></h2> </p>
 
 The **Retained Covariate List** *Datasheet* will be auto-populated once a *Scenario* has been run and covariates have been selected for modeling and will show the covariates retained after manual or automatic covariate reduction. Users can optionally define variables here prior to variable reduction, and those variables will be prioritized and retained during automatic variable reduction.
+
+> **Applicable Pipeline Stages:** Variable Reduction, Hyperparameter Tuning, all model stages
 
 ### **Covariate**
 Shows which covariates have been included in the *Scenario* and excludes covariates that were offered but removed from the *Scenario* during covariate selection.

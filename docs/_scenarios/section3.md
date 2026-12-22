@@ -61,6 +61,8 @@ In the SyncroSim UI, the **Data Preparation** node can be accessed by double cli
 
 The **Template Raster** *Datasheet* can be found under the **Spatial Data** node and contains information about the dimensions of the study area.
 
+> **Applicable Pipeline Stages:** Prepare Multiprocessing, Spatial Data Preparation, Site Data Preparation, Background Data Generation, Ensemble Model
+
 ### **Raster File**
 Defines the template raster (e.g., GEOTiff) file containing the target dimensions of the study area. The *Covariate Raster Files* will be clipped to the extent of this raster and will have the same spatial reference and resolution (cell size) as this raster. In the SyncroSim UI, the Raster File can be selected by clicking on the yellow folder icon, removed by clicking on the trash can icon, and exported by clicking on upwards arrow icon. 
 
@@ -76,6 +78,8 @@ The **Covariate Data** *Datasheet* can be found under the **Spatial Data** node 
 In the SyncroSim UI, this information can be input directly or imported from a CSV, Excel, or JSON file (right-click anywhere on the **Covariate Data** *Datasheet* and select Import). If importing the data into SyncroSim, it must contain the column headers shown in the *Datasheet* and the corresponding information. To edit the table in Excel with pre-populated column names, right-click anywhere on the *Datasheet* and select Export All. Save the file, and SyncroSim will automatically open it for you to edit.
 
 Optional columns are initially hidden. To enable/disable any of the optional columns, right-click anywhere in the *Datasheet* and click the column name. A check mark in a blue box appears next the column name when it is enabled, and that column will appear/disappear in the *Datasheet*.
+
+> **Applicable Pipeline Stages:** Spatial Data Preparation, Site Data Preparation, Background Data Preparation, all model stages, Apply Model
 
 ### **Covariate**
 Defines the names of the covariates that will be used in the *Scenario*. 
@@ -103,6 +107,8 @@ Defines the path to the covariate's raster (.tif) file. In the SyncroSim UI, the
 
 The **Restriction Raster** *Datasheet* can be found under the **Spatial Data** node and contains information pertaining to the optional restriction layer.
 
+> **Applicable Pipeline Stages:** Spatial Data Preparation, Apply Model
+
 ### **Raster File**
 This is an optional input that accepts a raster (.tif) file that gets multiplied across the probability raster during the apply model stage. It is recommended that this is a binary raster, where 0 indicates restricted areas where prediction is not necessary. The *Raster File* could otherwise be a probability raster (i.e., values ranging from 0.0 to 1.0), which would act as a weighted restriction layer, adjusting the values of all pixels based on the pixel restriction values.
 
@@ -118,6 +124,8 @@ The **Field Data** *Datasheet* can be found under the **Field Data** node and co
 In the SyncroSim UI, this information can be input directly or imported from a CSV, Excel, or JSON file (right-click the **Field Data** *Datasheet* and select Import). If importing the data into SyncroSim, it must contain the column headers shown in the *Datasheet* and the corresponding information. To edit the table in Excel with pre-populated column names, right-click anywhere in the table and select Export All. Save the file, and SyncroSim will automatically open it for you to edit.
 
 Optional columns are initially hidden. To enable/disable any of the optional columns, right-click anywhere in the *Datasheet* and click the column name. A check mark in a blue box appears next the column name when it is enabled, and that column will appear/disappear in the *Datasheet*.
+
+> **Applicable Pipeline Stages:** Site Data Preparation, Background Data Preparation, Prepare Training/Testing Data, Variable Reduction, Hyperparameter Tuning, all model stages
 
 ### **X**
 Defines the X coordinates (longitude) in the coordinate system defined in the <a href="#heading05">Field Data Options</a> *Datasheet*. 
@@ -146,6 +154,8 @@ Defines whether there was an absence or presence detected at a given site, where
 
 The **Field Data Options** *Datasheet* can be found under the **Field Data** node and controls some of the *Scenario's* settings relating to the **Field Data**.
 
+> **Applicable Pipeline Stage:** Site Data Preparation
+
 ### **Authority Code (e.g., EPSG:4326)**
 *Optional*. Sets the coordinate reference system (CRS) information for the **Field Data** points. This entry represents the CRS that the field data are in. If left blank, **WISDM** assumes that the field data are in the same CRS as that of the template raster. 
 
@@ -159,6 +169,8 @@ The **Field Data Options** *Datasheet* can be found under the **Field Data** nod
 The **Background Data Options** *Datasheet* can be found under the **Field Data** node and controls some of the *Scenario's* settings relating to the **Field Data**.
 
 > If the *Background Data Generation* stage is re-run (e.g., when running a dependent scenario or re-running an existing scenario), any existing background sites already present in the **Field Data** will be removed and regenerated based on the current **Background Data Options**. To preserve existing background data instead of regenerating it, set *Generate background sites* to "No".
+
+> **Applicable Pipeline Stage:** Background Data Generation
 
 ### **Generate background sites**
 Defines whether background sites should be generated for the *Scenario*. Background sites are also referred to as pseudoabsences and represent absences of a species. This information allows the models to compare environmental spaces where a species can and cannot be found. Background sites are often used when true absence data are not available for a species.
@@ -200,6 +212,8 @@ Defines whether background sites should be generated for the *Scenario*. Backgro
 <p id="heading07"> <h2><b>Validation Options</b></h2> </p>
 
 The **Validation Options** *Datasheet* sets parameters for model validation. In this documentation, model processing, model fitting, and model training are used interchangeably and refer to modeling using training data. Model validation and model testing are used interchangeably and refer to the evaluation of model predictive performance using testing data.
+
+> **Applicable Pipeline Stages:** Prepare Training/Testing Data, Hyperparameter Tuning, all model stages
 
 ### **Split data for model training and testing**
 Determines whether to withhold data from modeling to be used for model validation.

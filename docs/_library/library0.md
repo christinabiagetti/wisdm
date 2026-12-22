@@ -37,7 +37,7 @@ permalink: reference/network
 
 The **Network** node is a *Library Datasheet*.
 
-In the SyncroSim UI, it can be accessed by right-clicking on a **WISDM** *Library*, selecting *Open* from the context menu, and navigating to the *WISDM* tab under *Options*.
+In the SyncroSim UI, it can be accessed by double clicking on a **WISDM** *Library* or by right-clicking on a **WISDM** *Library* and selecting *Open* from the context menu, and navigating to the *WISDM* tab under *Options*.
 
 <br>
 

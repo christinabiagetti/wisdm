@@ -48,6 +48,8 @@ The **General** tab groups the following *Scenario Datasheets* (there are no dat
 
 In the SyncroSim UI, the **General** tab can be accessed by double clicking on a **WISDM** *Scenario* or by right-clicking on a **WISDM** *Scenario* and selecting **Open** from the context menu. It is the default tab when opening a *Scenario*.
 
+> **Applicable Pipeline Stages:** All
+
 <br>
 
 <p id="heading01"> <h3><b>Summary</b></h3> </p>
@@ -216,6 +218,8 @@ Defines the *Scenario* from which each *Datasheet* is being drawn.
 ## **System**
 
 In the SyncroSim UI, the **System** tab can be accessed by double clicking on a **WISDM** *Scenario* or by right-clicking on a **WISDM** *Scenario* and selecting **Open** from the context menu. There are no datafeeds under this tab.
+
+> **Applicable Pipeline Stages:** Prepare Multiprocessing, Apply Model, Ensemble Model
 
 <br>
 
