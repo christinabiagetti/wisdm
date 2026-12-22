@@ -42,12 +42,12 @@ permalink: reference/data-preparation
 
 # **Data Preparation**
 
-The **Data Preparation** tab groups the following *Scenario Datasheets*:
-* Spatial Data: 
+The **Data Preparation** datafeed (node) groups the following *Scenario Datasheets*:
+* Spatial Data (datafeed): 
     * Template Raster
     * Covariate Data
     * Restriction Raster
-* Field Data
+* Field Data (datafeed):
     * Field Data
     * Field Data Options
     * Background Data Options
@@ -113,7 +113,7 @@ This is also an optional input that can be used to detail the corresponding **Ra
 
 <p id="heading04"> <h2><b>Field Data</b></h2> </p>
 
-The **Field Data** *Datasheet* can be found under the **Field Data** nade and contains information about species presence and absence locations.
+The **Field Data** *Datasheet* can be found under the **Field Data** node and contains information about species presence and absence locations.
 
 In the SyncroSim UI, this information can be input directly or imported from a CSV, Excel, or JSON file (right-click the **Field Data** *Datasheet* and select Import). If importing the data into SyncroSim, it must contain the column headers shown in the *Datasheet* and the corresponding information. To edit the table in Excel with pre-populated column names, right-click anywhere in the table and select Export All. Save the file, and SyncroSim will automatically open it for you to edit.
 
@@ -156,7 +156,7 @@ The **Field Data Options** *Datasheet* can be found under the **Field Data** nod
 
 <p id="heading06"> <h2><b>Background Data Options</b></h2> </p>
 
-The **Background Data Options** *Datasheet* controls some of the *Scenario's* settings relating to the **Field Data**.
+The **Background Data Options** *Datasheet* can be found under the **Field Data** node and controls some of the *Scenario's* settings relating to the **Field Data**.
 
 > If the *Background Data Generation* stage is re-run (e.g., when running a dependent scenario or re-running an existing scenario), any existing background sites already present in the **Field Data** will be removed and regenerated based on the current **Background Data Options**. To preserve existing background data instead of regenerating it, set *Generate background sites* to "No".
 
