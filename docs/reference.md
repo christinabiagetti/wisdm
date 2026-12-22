@@ -11,6 +11,8 @@ In SyncroSim, all inputs and outputs associated with a model are stored in a sin
 
 **WISDM** has a *Library*, a *Project* and multiple *Scenario*-scoped *Datasheets*. Within this Reference guide, you will find details on the function of each field within **WISDM** *Datasheets*. For details on *Datasheets* not covered in this reference guide, see the [SyncroSim Core Datasheets Overview](https://docs.syncrosim.com/reference/ds_overview.html). 
 
+> The [**General Options** *Library Datasheet*](https://docs.syncrosim.com/reference/ds_library_options.html) is particularly useful. There is one option on this *Datasheet* that is not yet detailed in the documentation, "Exclude input external files from results scenarios". If this option is not enabled, **Covariate Data** rasters are copied to each results scenario folder. If the option is enabled, only a reference to the rasters is copied, saving disk space.
+
 <li class="no-bullets">Library <i>Datasheet</i>:</li>
 {% for section in site.library %}
   <li> <a href="{{site.baseurl}}{{ section.url }}"> {{ section.title }}</a> </li>
